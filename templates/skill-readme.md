@@ -4,9 +4,9 @@
 
 ## Example
 
-[![{{Describe the result}}](../examples/{{slug}}/preview.gif)](../examples/{{slug}}/demo.mp4)
+[![{{Describe the result}}](../examples/{{slug}}/preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/{{slug}}/demo.mp4)
 
-[Watch the example video](../examples/{{slug}}/demo.mp4)
+[Watch the example video](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/{{slug}}/demo.mp4)
 
 ## Install
 

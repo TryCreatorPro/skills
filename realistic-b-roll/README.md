@@ -4,9 +4,9 @@ Make a short cutaway for a video you're editing. Describe a shot or let your age
 
 ## Example
 
-[![Steam rises from a saucepan of simmering broth in window light](../examples/realistic-b-roll/preview.gif)](../examples/realistic-b-roll/demo.mp4)
+[![Steam rises from a saucepan of simmering broth in window light](../examples/realistic-b-roll/preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/realistic-b-roll/demo.mp4)
 
-[Watch the four-second video with sound](../examples/realistic-b-roll/demo.mp4) · [See the starting still](../examples/realistic-b-roll/frame.jpg)
+[Watch the four-second video with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/realistic-b-roll/demo.mp4) · [See the starting still](../examples/realistic-b-roll/frame.jpg)
 
 This AI-generated example uses Nano Banana Pro and Gemini Omni 1.2 Flash on PoYo. The skill keeps generated audio by default. For a silent clip, ask your agent to mute it or use `--mute`.
 
