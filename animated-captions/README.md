@@ -2,13 +2,43 @@
 
 Give your agent a talking video and describe how you want the captions to look. It can transcribe the speech for free on your computer, time captions to the words, and export both a captioned video and an editable SRT.
 
-## Example
+## Examples
 
-[![A creator shows an iced coffee tumbler with short outlined captions](../examples/animated-captions/preview.gif)](../examples/animated-captions/demo.mp4)
+Same recording, four caption styles. The previews zoom in on the captions. Select any preview to watch the full video with sound.
 
-[Watch the example with sound](../examples/animated-captions/demo.mp4)
+### 1. Short phrases · Default
 
-This clip uses the default Creator Pro look with TikTok Sans, a dark outline, and short phrases. We used fal to align the original script to the recording.
+[![Short white phrases in TikTok Sans with a black outline](../examples/animated-captions/preview.gif)](../examples/animated-captions/demo.mp4)
+
+> Caption tumbler.mp4 in the default Creator Pro style. Keep each phrase on one line in white TikTok Sans with a black outline.
+
+[Watch with sound](../examples/animated-captions/demo.mp4) · Timed with fal using the original script.
+
+### 2. Highlight the spoken word
+
+[![Bold uppercase Anton captions with the current word highlighted in amber](../examples/animated-captions/sports-preview.gif)](../examples/animated-captions/sports.mp4)
+
+> Caption tumbler.mp4 in bold, all-caps Anton. Keep the phrase in place and turn each word amber as I say it. Leave the other words white.
+
+[Watch with sound](../examples/animated-captions/sports.mp4) · Transcribed with Scribe v2 on fal.
+
+### 3. Editorial pop
+
+[![Dark serif phrases popping into view on a rounded light background](../examples/animated-captions/editorial-preview.gif)](../examples/animated-captions/editorial.mp4)
+
+> Give tumbler.mp4 an editorial look. Use dark navy DM Serif Display on a rounded off-white background with no text outline. Have each phrase pop into place.
+
+[Watch with sound](../examples/animated-captions/editorial.mp4) · Transcribed with Scribe v2 on PoYo.
+
+### 4. One word at a time
+
+[![Large Oswald captions appearing one word at a time](../examples/animated-captions/word-preview.gif)](../examples/animated-captions/word.mp4)
+
+> Caption tumbler.mp4 one word at a time. Use large white Oswald at weight 650 with a black outline. Keep each word centered as I speak.
+
+[Watch with sound](../examples/animated-captions/word.mp4) · Transcribed locally with Whisper.
+
+All four styles work with free local transcription. You can also describe your own look, share a reference screenshot, or supply a font file.
 
 ## Install
 
@@ -19,16 +49,6 @@ npx skills add TryCreatorPro/skills --skill animated-captions
 You'll need Python 3.10+, FFmpeg with ffprobe, and the packages in [requirements.txt](requirements.txt). For free local transcription, install `faster-whisper` too. It downloads a model on first use. Your recording stays on your computer.
 
 Optional paid transcription uses ElevenLabs Scribe v2 through fal or PoYo. These routes send audio to the provider and require your own API key. If you have the exact script, fal can align it to the audio. You can reuse the timing for every style change.
-
-## Try it
-
-> Caption tumbler.mp4 in the default style. Use fal to line up my script in script.txt with the speech.
-
-> Caption my video locally. Use bold condensed letters and highlight the word I'm saying in amber. Keep the captions above my hands.
-
-> Give the same clip a softer editorial look. Try a serif font on a rounded cream background.
-
-Choose from eight bundled fonts or supply your own font file. You can also show your agent a screenshot to approximate its style.
 
 [Browse all skills](../README.md)
 

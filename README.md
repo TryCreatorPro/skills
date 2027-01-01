@@ -6,7 +6,7 @@ Open-source skills for Claude Code, Codex, and other AI agents. Each skill solve
 
 | Skill | What it does | Example |
 | --- | --- | --- |
-| [Animated Captions](animated-captions/) | Transcribe a video and add timed phrases, word highlights, or pop animations in a style you describe. | [Watch the demo](animated-captions/#example) |
+| [Animated Captions](animated-captions/) | Transcribe a video and add timed phrases, word highlights, or pop animations in a style you describe. | [Compare four styles](animated-captions/#examples) |
 | [Realistic B-roll](realistic-b-roll/) | Make a cutaway with Nano Banana Pro and Gemini Omni 1.2, then match the video color to its first frame. | [Watch the demo](realistic-b-roll/#example) |
 
 ## Install
