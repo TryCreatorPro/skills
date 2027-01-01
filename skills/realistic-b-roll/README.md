@@ -34,10 +34,6 @@ The provider bills for a 2K still and a video. You can choose a different provid
 
 > Use realistic-b-roll with PoYo. I need a four-second 720p landscape cutaway of golden broth in a worn stainless steel saucepan. Soft window light from the left, dark blue tile behind it. Keep the camera locked. Tiny bubbles break the surface and thin wisps of steam disperse. Show me the still before you animate it.
 
-Or start from your own edit.
-
-> Look at the light and framing just before 01:12 in recipe.mp4. Make a five-second cutaway of rain on the kitchen window to go there. Use fal for the still and Kie for animation. Show me the plan and estimated cost first.
-
 ## How it works
 
 1. Nano Banana Pro sets the composition and lighting in a still image.
