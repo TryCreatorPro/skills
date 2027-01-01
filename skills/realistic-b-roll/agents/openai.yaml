@@ -1,0 +1,4 @@
+interface:
+  display_name: "Realistic B-roll"
+  short_description: "Create a cutaway matched to a still or live footage"
+  default_prompt: "Use $realistic-b-roll to make a four-second cutaway of steam rising from a pot."

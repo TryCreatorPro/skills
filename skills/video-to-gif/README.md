@@ -30,4 +30,4 @@ For a longer recording, specify the part you want.
 
 ---
 
-Want to create the video, too? Try [Creator Pro](https://trycreatorpro.com/).
+Want to make videos without the command line? Try [Creator Pro](https://trycreatorpro.com/).
