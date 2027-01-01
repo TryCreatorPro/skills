@@ -84,10 +84,22 @@ class Workflow(unittest.TestCase):
                 subprocess.run(["ffmpeg", "-v","error", *args], check=True)
             ffmpeg("-f","lavfi","-i","gradients=size=320x180:c0=0x162743:c1=0xddddaa:seed=123",
                    "-frames:v","1",str(still))
-            ffmpeg("-loop","1","-i",str(still),"-f","lavfi","-i","anullsrc","-t","1",
+            ffmpeg("-loop","1","-i",str(still),"-f","lavfi","-i","sine=frequency=440","-t","1",
                    "-vf","colorbalance=rm=.08:bm=-.06","-pix_fmt","yuv420p",str(raw))
             grade.finish(still, raw, final)
-            self.assertEqual(len(grade.probe(final)["streams"]),1)
+            def tracks(path):
+                return [s["codec_name"] for s in grade.probe(path)["streams"]]
+            self.assertEqual(tracks(final), ["h264", "aac"])
+            def audio(path):
+                return subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path),
+                                                "-map", "0:a:0", "-f", "s16le", "-"])
+            self.assertEqual(audio(raw), audio(final))
+            muted = folder / "muted.mp4"
+            grade.finish(still, raw, muted, mute=True)
+            self.assertEqual(tracks(muted), ["h264"])
+            silent = folder / "silent.mp4"
+            grade.finish(still, muted, silent)
+            self.assertEqual(tracks(silent), ["h264"])
             ref = grade.channels(grade.sample(still))
             def distance(path):
                 bands = grade.channels(grade.sample(path,video=True))

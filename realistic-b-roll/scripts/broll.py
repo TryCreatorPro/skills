@@ -65,6 +65,7 @@ def main():
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--execute", action="store_true", help="Permit paid submissions")
     p.add_argument("--still-only", action="store_true")
+    p.add_argument("--mute", action="store_true", help="Remove audio from the finished clip")
     args = p.parse_args()
     if not args.scene.strip() or not args.motion.strip():
         p.error("Both prompts must be nonempty")
@@ -94,10 +95,11 @@ def main():
     request = animate(video, args.motion, args.aspect, args.seconds, args.resolution, anchor)
     if not args.execute:
         print(video, request)
+        print("Audio:", "muted" if args.mute else "keep provider audio when available")
         return
     run_stage(folder, "video", video, request)
     from grade import finish
-    finish(folder / "frame.png", folder / "raw.mp4", folder / "final.mp4")
+    finish(folder / "frame.png", folder / "raw.mp4", folder / "final.mp4", mute=args.mute)
 
 
 if __name__ == "__main__":

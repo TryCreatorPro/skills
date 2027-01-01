@@ -93,11 +93,11 @@ def tone(video, base, target):
 def probe(path):
     return json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries",
-        "stream=codec_type,width,height,color_transfer:format=duration", "-of", "json", str(path)
+        "stream=codec_type,codec_name,duration,width,height,color_transfer:format=duration", "-of", "json", str(path)
     ]))
 
 
-def finish(still, video, output):
+def finish(still, video, output, *, mute=False):
     if output.exists():
         raise FileExistsError(output)
     original = probe(video)
@@ -110,14 +110,27 @@ def finish(still, video, output):
     if correction is not None:
         filters.extend(tone(video, filters, target))
     print("RGB match:", bool(correction), "Tone match:", filters[-1].startswith("eq="))
+    audio = next((s for s in original["streams"] if s["codec_type"] == "audio"), None)
+    duration = float(stream.get("duration", original["format"]["duration"]))
+    audio_args = ["-an"]
+    expected = ["video"]
+    if audio and not mute:
+        expected.append("audio")
+        audio_args = ["-map", "0:a:0"]
+        if audio["codec_name"] == "aac":
+            audio_args.extend(["-c:a", "copy"])
+        else:
+            audio_args.extend(["-c:a", "aac", "-b:a", "192k"])
+        # Bound trailing audio without cutting video when the audio is shorter.
+        audio_args.extend(["-t", str(duration)])
     partial = output.with_suffix(".partial.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-n", "-i", str(video),
-                    "-map", "0:v:0", "-an", "-vf", ",".join(filters), "-c:v", "libx264",
+                    "-map", "0:v:0", *audio_args, "-vf", ",".join(filters), "-c:v", "libx264",
                     "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(partial)],
                    check=True)
     info = probe(partial)
-    if len(info["streams"]) != 1 or abs(float(info["format"]["duration"]) -
-                                       float(original["format"]["duration"])) > .25:
+    kinds = [s["codec_type"] for s in info["streams"]]
+    if kinds != expected or abs(float(info["streams"][0]["duration"]) - duration) > .25:
         raise ValueError("Check encoded streams and duration before using this shot")
     partial.rename(output)
     print("Ready:", output, info)
@@ -127,5 +140,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("still", "video", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--mute", action="store_true", help="Remove audio from the finished clip")
     opts = parser.parse_args()
-    finish(opts.still.resolve(), opts.video.resolve(), opts.output.resolve())
+    finish(opts.still.resolve(), opts.video.resolve(), opts.output.resolve(), mute=opts.mute)
