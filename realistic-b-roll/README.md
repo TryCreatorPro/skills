@@ -4,9 +4,9 @@ Make a short cutaway for a video you're editing. Describe a shot or let your age
 
 ## Example
 
-[![Steam rises from a saucepan of simmering broth in window light](../../examples/realistic-b-roll/preview.gif)](../../examples/realistic-b-roll/demo.mp4)
+[![Steam rises from a saucepan of simmering broth in window light](../examples/realistic-b-roll/preview.gif)](../examples/realistic-b-roll/demo.mp4)
 
-[Watch the four-second video](../../examples/realistic-b-roll/demo.mp4) · [See the starting still](../../examples/realistic-b-roll/frame.jpg)
+[Watch the four-second video](../examples/realistic-b-roll/demo.mp4) · [See the starting still](../examples/realistic-b-roll/frame.jpg)
 
 This AI-generated example uses Nano Banana Pro and Gemini Omni 1.2 Flash on PoYo. The final clip is silent so you can keep your own kitchen sounds underneath it.
 
@@ -40,7 +40,7 @@ The provider bills for a 2K still and a video. You can choose a different provid
 2. Gemini Omni 1.2 Flash animates that exact starting frame for 3–15 seconds at 360p, 720p, or 1080p in landscape or portrait.
 3. FFmpeg samples the motion at half a second, compares it with the still, and applies a single bounded color and tone adjustment across the clip. This avoids changes in exposure from grading each frame independently.
 
-[Browse all skills](../../README.md)
+[Browse all skills](../README.md)
 
 ---
 

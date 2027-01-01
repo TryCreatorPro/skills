@@ -6,7 +6,7 @@ Open-source skills for Claude Code, Codex, and other AI agents. Each skill solve
 
 | Skill | What it does | Example |
 | --- | --- | --- |
-| [Realistic B-roll](skills/realistic-b-roll/) | Make a cutaway with Nano Banana Pro and Gemini Omni 1.2, then match the video color to its first frame. | [Watch the demo](skills/realistic-b-roll/#example) |
+| [Realistic B-roll](realistic-b-roll/) | Make a cutaway with Nano Banana Pro and Gemini Omni 1.2, then match the video color to its first frame. | [Watch the demo](realistic-b-roll/#example) |
 
 ## Install
 

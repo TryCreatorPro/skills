@@ -1,6 +1,6 @@
 # Add a skill
 
-1. Create `skills/<skill-name>/` using a short lowercase name with hyphens. Copy the structure of [realistic-b-roll](skills/realistic-b-roll/).
+1. Create `<skill-name>/` at the repository root using a short lowercase name with hyphens. Copy the structure of [realistic-b-roll](realistic-b-roll/).
 2. Write `SKILL.md` for the agent. Include YAML frontmatter with a matching `name` and a `description` explaining when to use it. Keep runtime scripts and resources inside the skill folder.
 3. Add a video you can share publicly to `examples/<skill-name>/` and include a small preview of the actual result. Keeping demos outside the skill avoids installing media with it.
 4. Copy [the README template](templates/skill-readme.md) to the skill folder and replace every placeholder. Include any API costs, dependencies, or uploads. Keep promotion in the README only.

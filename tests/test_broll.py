@@ -9,7 +9,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "skills" / "realistic-b-roll" / "scripts"
+SCRIPTS = ROOT / "realistic-b-roll" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import broll
 import grade

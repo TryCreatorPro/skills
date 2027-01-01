@@ -4,9 +4,9 @@
 
 ## Example
 
-[![{{Describe the result}}](../../examples/{{slug}}/preview.gif)](../../examples/{{slug}}/demo.mp4)
+[![{{Describe the result}}](../examples/{{slug}}/preview.gif)](../examples/{{slug}}/demo.mp4)
 
-[Watch the example video](../../examples/{{slug}}/demo.mp4)
+[Watch the example video](../examples/{{slug}}/demo.mp4)
 
 ## Install
 
@@ -22,7 +22,7 @@ npx skills add TryCreatorPro/skills --skill {{slug}}
 
 {{Describe the expected output and one useful adjustment.}}
 
-[Browse all skills](../../README.md)
+[Browse all skills](../README.md)
 
 ---
 
