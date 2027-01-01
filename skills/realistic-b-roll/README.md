@@ -44,10 +44,6 @@ Or start from your own edit.
 2. Gemini Omni 1.2 Flash animates that exact starting frame for 3–15 seconds at 360p, 720p, or 1080p in landscape or portrait.
 3. FFmpeg samples the motion at half a second, compares it with the still, and applies a single bounded color and tone adjustment across the clip. This avoids changes in exposure from grading each frame independently.
 
-The output folder contains `frame.png`, `raw.mp4`, and the silent `final.mp4`. Keep its private job files to resume interrupted runs. Generated results vary. Check moving details and reflections before cutting the clip into your footage.
-
-Already have the still and video? Ask your agent to match them locally for free. The standalone command from this skill's folder is `python3 scripts/grade.py still.png raw.mp4 final.mp4`.
-
 [Browse all skills](../../README.md)
 
 ---
