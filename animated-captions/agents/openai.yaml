@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animated Captions"
+  short_description: "Transcribe speech and style timed video captions"
+  default_prompt: "Use $animated-captions to add readable, timed captions to my video."
