@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cut Silence"
+  short_description: "Shorten quiet pauses in talking videos locally"
+  default_prompt: "Use $cut-silence to tighten the pauses in my video while preserving natural speech."
