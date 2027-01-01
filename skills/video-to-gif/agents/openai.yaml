@@ -1,4 +1,0 @@
-interface:
-  display_name: "Video to GIF"
-  short_description: "Turn a video clip into a looping GIF preview"
-  default_prompt: "Use $video-to-gif to make a looping preview of my video for a README."
