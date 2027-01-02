@@ -4,23 +4,21 @@ Turn one product photo into a coordinated set of listing images with Nano Banana
 
 ## Example
 
-### One dress, four listing photos
+### Cobalt sundress · Six-photo gallery
 
-<p align="center">
-  <a href="../examples/product-photos/dress-flat-lay.jpg"><img src="../examples/product-photos/dress-flat-lay.jpg" width="520" alt="Cobalt blue sundress laid out on warm limestone in soft afternoon light"></a>
-</p>
-
-We started with one AI-generated reference of a dress on a hanger. For the lead photo, we asked fal to lay the dress on pale limestone, with soft shadows at the edges and no props. Select any image to see it at full size.
-
-| Original reference | On model |
+| 1. Hanging against terracotta | 2. Laid out on linen |
 | --- | --- |
-| [![Cobalt sundress hanging on a wooden door](../examples/product-photos/dress.jpg)](../examples/product-photos/dress.jpg) | [![Model wearing the dress in a sunlit courtyard](../examples/product-photos/on-model.jpg)](../examples/product-photos/on-model.jpg) |
-| **Studio** | **Detail** |
-| [![Front view of the dress against an off-white background](../examples/product-photos/studio.jpg)](../examples/product-photos/studio.jpg) | [![Close-up of the white trim against cobalt fabric](../examples/product-photos/detail.jpg)](../examples/product-photos/detail.jpg) |
+| [![Cobalt sundress hanging on pink plaster beside a shuttered window](../examples/product-photos/terracotta.jpg)](../examples/product-photos/terracotta.jpg) | [![Dress arranged diagonally on rumpled linen in sunlight](../examples/product-photos/linen.jpg)](../examples/product-photos/linen.jpg) |
+| **3. Fit and length** | **4. Full silhouette** |
+| [![Front view of the dress worn in a sunny courtyard](../examples/product-photos/on-model.jpg)](../examples/product-photos/on-model.jpg) | [![Dress laid out on pale limestone with the skirt fanned out](../examples/product-photos/dress-flat-lay.jpg)](../examples/product-photos/dress-flat-lay.jpg) |
+| **5. Neckline trim** | **6. Gathered waist** |
+| [![White ric rac trim at the square neckline](../examples/product-photos/detail.jpg)](../examples/product-photos/detail.jpg) | [![Close view of the blue fabric gathered at the waist seam](../examples/product-photos/waist.jpg)](../examples/product-photos/waist.jpg) |
+
+We used one [reference photo](../examples/product-photos/dress.jpg) for all six shots. The reference and gallery are AI-generated. Select any photo to inspect it at full size.
 
 ### Try this prompt
 
-> Use Product Photos with fal on dress.jpg. Make four 4:5 images at 2K. Start with an overhead shot of the dress alone on warm limestone. Fan out the skirt, keep the whole dress in frame and let soft leaf shadows fall across the corners. Add an on-model shot in a sunny courtyard, a clean studio shot on off-white and a close-up of the white trim at the neckline. Keep the cobalt blue color, straps, gathers and trim placement consistent. Show me the plan and estimated cost first.
+> Use Product Photos with fal to make a full apparel gallery from dress.jpg. Use 4:5 framing at 2K and soft Mediterranean afternoon light throughout. Start with the dress hanging on a terracotta wall, then show it on a linen bed. Keep both shots product-only. Show the fit on an adult model in a courtyard and the full silhouette laid flat on limestone. Finish with close-ups of the white neckline trim and the gathered waist. Keep the cobalt color and trim placement consistent. Show me the plan and cost first.
 
 ## Install
 
@@ -58,7 +56,7 @@ You only need one account. Set its key and name that provider in your prompt. Bo
 
 Save one to ten JPG, PNG or WebP photos of the same item in your project folder, up to 10 MB each. Put the clearest front view first. Include close-ups of details you need the model to preserve. Replace `dress.jpg` in the prompt with your filenames.
 
-Check the results against the original before publishing. AI can change colors, fit and small details.
+The apparel gallery requests six photos. The standard product gallery requests five and skips the model. You can also request individual shots. Check the results against the original before publishing. AI can change colors, fit and small details.
 
 [Browse all skills](../README.md)
 

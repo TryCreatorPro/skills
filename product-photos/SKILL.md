@@ -13,7 +13,7 @@ Inspect the references. Keep one SKU and colorway per run. Ask for an image if n
 
 - For physical products, use the clearest front view first. Include evidence for details, scale and side views. Preserve materials, finish, seams, printed claims, closures and quantity. Avoid unseen angles and invented features.
 - For digital printables, put the flat design first and add `--artwork`. Describe its intended physical size, paper and orientation. Call the result a mockup. Make clear to shoppers which files are delivered and which props are illustrative.
-- For a catalog, reuse one art direction, aspect ratio, background, framing and lighting across separate SKU runs. Choose a simple hero first. Use the store's existing crop or default to 1:1 at 2K.
+- For a catalog, reuse one art direction, aspect ratio, background, framing and lighting across separate SKU runs. Use a quiet, realistic setting for the hero. Avoid plain white unless requested. For product-only views, keep people out of frame and peripheral decor clear of the product. Use the store's existing crop or default to 1:1 at 2K.
 
 ## Plan the shoot
 
@@ -28,12 +28,14 @@ Use fal by default for every shot. Use Kie or PoYo only when requested. If the s
 ```sh
 python3 scripts/shoot.py /project/dress.jpg --provider fal \
   --product "Cobalt blue cotton midi sundress with white ric rac at the neckline and hem" \
-  --shot flat-lay --shot on-model --shot hero --shot detail --ratio 4:5 --resolution 2K \
-  --style "Flat lay of the dress alone on pale limestone with soft leaf shadows at the edges and no props. Sunny courtyard for the on-model shot, off-white studio for the hero and neckline trim for the detail. Preserve the color, straps, gathers and trim placement." \
+  --gallery apparel --resolution 2K \
+  --style "Warm afternoon light. Hero hanging against terracotta plaster, lifestyle on rumpled linen, on-model in a courtyard, flat lay on limestone, detail of the neckline trim, texture of the gathered waist. Only the on-model view has a person." \
   --out /project/dress-gallery
 ```
 
-Repeat `--shot` for distinct views. Use `hero` for the main listing, `flat-lay` for an overhead composition, `detail` for a visible feature, `lifestyle` for context, or `on-model` for wearable items. Translate the user's visual preferences into `--style`. Use `--ratio` (1:1, 4:5, 3:4, 2:3, 16:9) and `--resolution` (1K, 2K, 4K). Use separate runs for alternate treatments.
+For a full apparel gallery, use `--gallery apparel` (six photos, 4:5). Present hero, lifestyle, on-model, flat lay, detail and texture in that order. Use `--gallery product` for a standard five-photo set without the model (1:1). Describe the setting or feature for each shot so each one answers a different shopper question. Override the ratio to match the store. Only include a reverse view if the user supplies a back reference.
+
+For a custom set, repeat `--shot` instead of using a gallery preset. Use `hero` for the main listing, `flat-lay` for an overhead composition, `detail` for a visible feature, `texture` for material or construction, `lifestyle` for context, or `on-model` for wearable items. Translate the user's visual preferences into `--style`. Use `--ratio` (1:1, 4:5, 3:4, 2:3, 16:9) and `--resolution` (1K, 2K, 4K). Use separate runs for alternate treatments.
 
 Preview without `--execute`. Report the shots, number of new requests, estimated cost using current provider rates, and references that will be sent. Obtain authorization for uploads and charges before submitting. Each shot is one independent request using the original references. For larger catalogs review one SKU before scaling up.
 

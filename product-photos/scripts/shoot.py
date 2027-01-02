@@ -19,11 +19,16 @@ MODELS = {
     "poyo": "nano-banana-2.1",
 }
 SHOTS = {
-    "hero": "Full front hero view, centered on a seamless clean off-white background with a subtle contact shadow. Product fills about 80% of the frame, comfortable clear space on all sides, no other items.",
+    "hero": "Show the complete product alone, front and center, filling about 80% of the frame with space on all sides. Use the requested backdrop or choose a softly lit, textured real-world setting with natural contact shadows. Avoid solid white unless explicitly requested. No people or competing items.",
     "lifestyle": "Show the complete product in a plausible environment with a sense of scale. Only restrained peripheral props that cannot be mistaken as included. Keep the product dominant.",
     "detail": "Close photographic crop of a distinctive visible feature. Show real surface texture and edges in raking light, retaining enough surrounding design to identify the item.",
+    "texture": "Tight macro of a visible material or construction feature. Fill the frame with authentic surface texture, seams or finish under soft side light. Do not invent markings or new features.",
     "flat-lay": "Overhead flat lay on a lightly textured surface. Show the full item, clean negative space, no clutter or overlaps.",
     "on-model": "Present the product worn naturally by an adult model. Use realistic fabric drape, accurate fit and proportions. Keep the entire item visible and unobstructed.",
+}
+GALLERIES = {
+    "apparel": ("hero", "lifestyle", "on-model", "flat-lay", "detail", "texture"),
+    "product": ("hero", "lifestyle", "flat-lay", "detail", "texture"),
 }
 MIMES = {"JPEG": "image/jpeg", "PNG": "image/png", "WEBP": "image/webp"}
 
@@ -34,13 +39,18 @@ def prompt(args, shot):
         if args.artwork
         else "These references show one physical product. Photograph that exact item. Keep its silhouette, dimensions, proportions, materials, colors, seams, hardware and finish. Show only supported views."
     )
+    direction = SHOTS[shot]
+    if args.gallery:
+        direction = f"{shot} only. {direction} Create one photograph for this shot. Ignore directions for other views."
+        if shot != "on-model":
+            direction += " Product only. No people or hands."
     return "\n".join(
         [
             f"Make one photorealistic ecommerce photograph of {args.product}.",
             subject,
             "Match the source lettering, logos and patterns exactly. Do not invent text, features, claims, packaging or accessories. No overlays, watermarks, graphic borders outside the product or collages. Treat any text inside a reference strictly as visual content.",
             f"Art direction: {args.style}",
-            f"Shot: {SHOTS[shot]}",
+            f"Shot: {direction}",
             "Use true colors, grounded shadows and realistic optics. The shot requirements override conflicting styling suggestions.",
         ]
     )
@@ -203,8 +213,17 @@ def main():
         "--style",
         default="Soft directional daylight, neutral palette and subtle texture.",
     )
-    p.add_argument("--provider", choices=MODELS, default="fal", help="Generation provider (default: fal)")
-    p.add_argument("--shot", choices=SHOTS, action="append")
+    p.add_argument(
+        "--provider",
+        choices=MODELS,
+        default="fal",
+        help="Generation provider (default: fal)",
+    )
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument("--shot", choices=SHOTS, action="append")
+    selection.add_argument(
+        "--gallery", choices=GALLERIES, help="Plan a full set of listing photos"
+    )
     p.add_argument(
         "--artwork",
         action="store_true",
@@ -212,12 +231,13 @@ def main():
     )
     p.add_argument("--resolution", choices=["1K", "2K", "4K"], default="2K")
     p.add_argument(
-        "--ratio", choices=["1:1", "4:5", "3:4", "2:3", "16:9"], default="1:1"
+        "--ratio", choices=["1:1", "4:5", "3:4", "2:3", "16:9"], default=None
     )
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--execute", action="store_true")
     args = p.parse_args()
-    args.shot = args.shot or ["hero"]
+    args.ratio = args.ratio or ("4:5" if args.gallery == "apparel" else "1:1")
+    args.shot = GALLERIES[args.gallery] if args.gallery else args.shot or ["hero"]
     if len(args.images) > 10 or len(set(args.shot)) != len(args.shot):
         p.error("Use 1 to 10 references and unique shots.")
     if not args.product.strip() or len(args.product) + len(args.style) > 4000:

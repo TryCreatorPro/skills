@@ -60,6 +60,21 @@ class ProductPhotos(unittest.TestCase):
         self.assertIn("2 new paid", self.stream.getvalue())
         self.assertIn("silhouette", self.stream.getvalue())
 
+    def test_galleries(self):
+        for gallery, count, ratio in [("apparel", 6, "4:5"), ("product", 5, "1:1")]:
+            with (
+                self.subTest(gallery=gallery),
+                patch.dict("os.environ", {}, clear=True),
+            ):
+                self.stream = io.StringIO()
+                self.invoke("--gallery", gallery)
+                plan = self.stream.getvalue()
+                self.assertIn(f"{count} new paid", plan)
+                self.assertIn(f"| {ratio} |", plan)
+                self.assertEqual(plan.count("No people or hands."), 5)
+                self.assertEqual("on-model only." in plan, gallery == "apparel")
+                self.assertFalse(self.out.exists())
+
     def test_mapping(self):
         refs = ["one", "two"]
         for provider, model, field in [
