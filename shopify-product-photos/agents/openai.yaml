@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shopify Product Photos"
+  short_description: "Create listing photos and digital product mockups"
+  default_prompt: "Use $shopify-product-photos to create a consistent gallery for my Shopify product from the attached references."
