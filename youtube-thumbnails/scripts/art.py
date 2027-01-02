@@ -111,23 +111,50 @@ def export(url, path, ratio):
         temp.replace(path)
 
 
+GAZE = {
+    "camera": "Photograph the host straight on at eye level. BOTH eyes looking directly into the camera lens at the viewer, pupils centered, sharp catchlights. Keep the gaze off the prop. Use hands or placement to draw attention to it.",
+    "subject": "Show the host reacting with both eyes fixed on the featured subject.",
+    "faceless": "Compose without visible faces. Convey the reaction through action, scale or a gesture.",
+}
+CONCEPTS = {
+    "reaction": "Freeze the emotional peak. Pair one expressive reaction with one unmistakable cause, exaggerated but believable.",
+    "contrast": "Build an instantly readable comparison using two clearly separated states of the same subject, matching scale and angle. Keep the comparison visible outside the headline area.",
+    "clue": "Make one intriguing detail unusually large and clear in the foreground. Reveal enough to raise a specific question while withholding the outcome.",
+}
+
+
+def art_prompt(scene, space, gaze, concept):
+    if space in ("bottom", "top"):
+        framing = (
+            "Center the main subject."
+            if gaze == "faceless"
+            else "Place the host at the horizontal center, nose near 50% of frame width. Show head and shoulders. Face spans about 30% of frame width. Keep eyes and mouth unobstructed."
+        )
+        framing += (
+            " Place tangible evidence close to the camera beside the central subject, within the middle band. Fill both sides with context. No blank side panels. "
+            f"Keep the {space} fifth low-detail for a single line of text layered over the scene. Keep faces and key details outside that strip."
+        )
+    else:
+        framing = f"Keep the {space} 40 percent quiet for a side headline."
+    return " ".join(
+        [
+            "Create ONE striking photographic YouTube thumbnail, 16:9 full bleed. Use a simple real setting with dramatic depth, controlled contrast and clear silhouettes. Create a single immersive scene with a clear focal point.",
+            CONCEPTS[concept],
+            GAZE[gaze],
+            "Preserve the identity, proportions and distinctive features of referenced subjects. No added typography, borders, watermarks, badges or UI.",
+            framing,
+            "Keep the lower right corner clear for the player duration.",
+            scene.strip(),
+        ]
+    )
+
+
 def shoot(args):
     images = [source(p) for p in args.images]
     provider = args.provider
     model = MODELS[provider]
     args.ratio = "16:9"
-    plan = {
-        "art": (
-            "Create ONE spectacular, photorealistic viral YouTube thumbnail, 16:9 full bleed. "
-            "Immediate high emotional stakes, extreme close-up, sharp eyes, bold contrasting rim light, "
-            "punchy color separation, very simple background. One clear visual story at phone size. "
-            "Preserve the identity and distinctive features of supplied subjects. "
-            "No added text, captions, watermarks, borders, badges or UI. "
-            f"Keep the {args.space} {'third' if args.space == 'top' else '40 percent'} dark and quiet for a headline added later. "
-            "Keep the bottom-right corner clear of essential details. "
-            + args.scene.strip()
-        )
-    }
+    plan = {"art": art_prompt(args.scene, args.space, args.gaze, args.concept)}
     folder = args.out.resolve()
     config = [
         model,
@@ -186,7 +213,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("images", type=Path, nargs="+")
     p.add_argument("--scene", required=True)
-    p.add_argument("--space", choices=["left", "right", "top"], default="left")
+    p.add_argument("--gaze", choices=GAZE, default="camera")
+    p.add_argument("--concept", choices=CONCEPTS, default="reaction")
+    p.add_argument(
+        "--space", choices=["bottom", "top", "left", "right"], default="bottom"
+    )
     p.add_argument("--provider", choices=MODELS, default="fal")
     p.add_argument("--resolution", choices=["1K", "2K", "4K"], default="2K")
     p.add_argument("--out", type=Path, required=True)

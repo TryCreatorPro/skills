@@ -4,27 +4,42 @@ import argparse
 from io import BytesIO
 from pathlib import Path
 
+import overlays
 from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
 FONT = Path(__file__).resolve().parents[1] / "assets/Anton-Regular.ttf"
 
 
-def render(image, hook, space="left", accent="#ffdf00", font=FONT):
+def render(
+    image,
+    hook,
+    space="bottom",
+    accent="#ffdf00",
+    font=None,
+    *,
+    tags=(),
+    notes=(),
+    arrows=(),
+):
     im = ImageOps.fit(
         image.convert("RGB"), (1920, 1080), method=Image.Resampling.LANCZOS
     )
+    if space in ("bottom", "top"):
+        return overlays.apply(
+            im, hook, space, font or overlays.FONT, accent, tags, notes, arrows
+        )
+    font = font or FONT
+    if tags or notes or arrows:
+        im = overlays.apply(im, "", space, font, accent, tags, notes, arrows)
     if not hook:
         return im
     lines = [s.strip() for s in hook.split("|")]
     if len(lines) > 3 or not all(lines):
         raise ValueError("Use one to three nonempty lines separated by |.")
-    top = space == "top"
-    w, h = (1750, 290) if top else (732, 795)
+    w, h = (732, 795)
     shade = Image.new("L", (1920, 1))
     shade.putdata([int(148 * max(0, 1 - x / 1050)) for x in range(1920)])
-    if top:
-        shade = shade.transpose(Image.Transpose.ROTATE_270)
-    elif space == "right":
+    if space == "right":
         shade = ImageOps.mirror(shade)
     im.paste((3, 5, 15), (0, 0, 1920, 1080), shade.resize(im.size))
     tiles = []
@@ -67,7 +82,18 @@ def render(image, hook, space="left", accent="#ffdf00", font=FONT):
     return im
 
 
-def finish(art, out, hooks, space="left", accent="#ffdf00", font=FONT):
+def finish(
+    art,
+    out,
+    hooks,
+    space="bottom",
+    accent="#ffdf00",
+    font=None,
+    *,
+    tags=(),
+    notes=(),
+    arrows=(),
+):
     ImageColor.getrgb(accent)
     if not 1 <= len(hooks) <= 6:
         raise ValueError("Choose one to six hooks.")
@@ -76,7 +102,9 @@ def finish(art, out, hooks, space="left", accent="#ffdf00", font=FONT):
     out.mkdir(mode=0o700, parents=True)
     preview = Image.new("RGB", (320, len(hooks) * 188 - 8), "#181824")
     for i, hook in enumerate(hooks):
-        img = render(base, hook, space, accent, font)
+        img = render(
+            base, hook, space, accent, font, tags=tags, notes=notes, arrows=arrows
+        )
         for quality in (95, 90, 84, 76, 65):
             buf = BytesIO()
             img.save(buf, "JPEG", quality=quality, optimize=True)
@@ -92,6 +120,9 @@ def finish(art, out, hooks, space="left", accent="#ffdf00", font=FONT):
             )
         print(path)
     preview.save(out / "preview.jpg", quality=96)
+    preview.resize((120, len(hooks) * 71 - 3), Image.Resampling.LANCZOS).save(
+        out / "tiny.jpg", quality=96
+    )
 
 
 if __name__ == "__main__":
@@ -101,13 +132,42 @@ if __name__ == "__main__":
     p.add_argument(
         "--hook",
         action="append",
-        help="Repeat for variants. Use | for line breaks. Omit for no text.",
+        help="Repeat for variants. Use | for line breaks in side layouts. Omit for no text.",
     )
     p.add_argument("--accent", default="#ffdf00")
-    p.add_argument("--font", type=Path, default=FONT)
-    p.add_argument("--space", choices=["left", "right", "top"], default="left")
+    p.add_argument("--font", type=Path)
+    p.add_argument(
+        "--space", choices=["bottom", "top", "left", "right"], default="bottom"
+    )
+    p.add_argument(
+        "--tag", action="append", default=[], help="Tilted badge at X,Y,text in percent"
+    )
+    p.add_argument(
+        "--note",
+        action="append",
+        default=[],
+        help="Floating annotation at X,Y,text in percent",
+    )
+    p.add_argument(
+        "--arrow",
+        nargs=6,
+        type=float,
+        action="append",
+        default=[],
+        help="Start, bend and tip XY pairs in percent",
+    )
     a = p.parse_args()
     try:
-        finish(a.art, a.out, a.hook or [""], a.space, a.accent, a.font)
+        finish(
+            a.art,
+            a.out,
+            a.hook or [""],
+            a.space,
+            a.accent,
+            a.font,
+            tags=a.tag,
+            notes=a.note,
+            arrows=a.arrow,
+        )
     except (ValueError, OSError) as e:
         p.error(str(e))

@@ -25,7 +25,7 @@ class Thumbnails(unittest.TestCase):
             "art",
             str(self.ref),
             "--scene",
-            "A shocked gamer",
+            "A delighted chef",
             "--out",
             str(self.out),
         ]
@@ -59,10 +59,37 @@ class Thumbnails(unittest.TestCase):
             self.assertEqual(
                 client.submit.call_args.args[0], "google/nano-banana-2.1/edit"
             )
-            self.assertIn("A shocked gamer", client.submit.call_args.args[1]["prompt"])
+            self.assertIn("A delighted chef", client.submit.call_args.args[1]["prompt"])
+
+    def test_concept_and_gaze_affect_job_reuse(self):
+        with (
+            patch.object(sys, "argv", self.cli + ["--execute"]),
+            patch.dict(art.CLIENTS, {"fal": unittest.mock.Mock()}) as clients,
+            patch.object(art, "export"),
+        ):
+            client = clients["fal"].return_value
+            client.submit.return_value = "one"
+            art.main()
+            self.assertEqual(
+                client.submit.call_args.args[1]["prompt"],
+                art.art_prompt("A delighted chef", "bottom", "camera", "reaction"),
+            )
+            for flag, value in [
+                ("--space", "left"),
+                ("--gaze", "faceless"),
+                ("--gaze", "subject"),
+                ("--concept", "contrast"),
+                ("--concept", "clue"),
+            ]:
+                with (
+                    patch.object(sys, "argv", self.cli + [flag, value, "--execute"]),
+                    self.assertRaises(ValueError),
+                ):
+                    art.main()
+            client.submit.assert_called_once()
 
     def test_exports(self):
-        finish.finish(self.ref, self.out, ["MY OLD|SAVE?!", "IT STILL|WORKS?!", ""])
+        finish.finish(self.ref, self.out, ["FEEDS|4?!", "JUST|$3?!", ""])
         for i in range(1, 4):
             path = self.out / f"{i:02}.jpg"
             with Image.open(path) as img:
@@ -70,8 +97,48 @@ class Thumbnails(unittest.TestCase):
             self.assertLess(path.stat().st_size, 2_000_000)
         with Image.open(self.out / "preview.jpg") as preview:
             self.assertEqual(preview.size, (320, 556))
+        with Image.open(self.out / "tiny.jpg") as tiny:
+            self.assertEqual(tiny.size, (120, 210))
         with self.assertRaises(ValueError):
             finish.render(Image.new("RGB", (80, 45)), "X" * 100)
+
+    def test_center_and_callouts(self):
+        base = Image.new("RGB", (1920, 1080), "#444444")
+        bare = finish.render(base, "")
+        self.assertEqual(bare.tobytes(), base.tobytes())
+        marked = finish.render(
+            base, "FEEDS FOUR?!", tags=["14,24,$3"], arrows=[[24, 26, 33, 29, 29, 52]]
+        )
+        self.assertEqual(
+            marked.crop((730, 100, 1190, 650)).tobytes(),
+            base.crop((730, 100, 1190, 650)).tobytes(),
+        )
+        self.assertEqual(marked.getpixel((557, 561)), (255, 255, 255))
+        self.assertGreater(marked.crop((150, 180, 400, 300)).getextrema()[0][1], 200)
+        self.assertLessEqual(
+            marked.crop((1600, 900, 1920, 1080)).getextrema()[0][1], 68
+        )
+        with self.assertRaises(ValueError):
+            finish.render(base, "", notes=["101,5,test"])
+        for space in ("left", "top", "right"):
+            self.assertNotEqual(
+                finish.render(base, "Dinner", space).tobytes(), base.tobytes()
+            )
+
+    def test_visible_headline_is_centered_even_next_to_duration(self):
+        base = Image.new("RGB", (1920, 1080))
+        for space in ("top", "bottom"):
+            for hook in ("$3", "FEEDS FOUR?!", "DINNER FOR $3"):
+                with self.subTest(space=space, hook=hook):
+                    frame = finish.render(base, hook, space)
+                    left, _, right, _ = (
+                        frame.getchannel("R")
+                        .point(lambda pixel: 255 if pixel > 128 else 0)
+                        .getbbox()
+                    )
+                    self.assertAlmostEqual((left + right) / 2, frame.width / 2, delta=1)
+                    if space == "bottom":
+                        self.assertLessEqual(right, 1570)
 
     def test_video(self):
         frames.sample(

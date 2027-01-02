@@ -8,7 +8,7 @@ Cut Silence and Animated Captions run locally by default. YouTube Thumbnails, Pr
 
 | Skill | What it does | Example |
 | --- | --- | --- |
-| [YouTube Thumbnails](youtube-thumbnails/) | Turn a video or screenshot into a reaction thumbnail with Nano Banana 2.1 and three short hooks. | [Compare three hooks](youtube-thumbnails/#example) |
+| [YouTube Thumbnails](youtube-thumbnails/) | Turn a video or screenshot into a reaction thumbnail with Nano Banana 2.1 and editable text, tags and arrows. | [See four creators](youtube-thumbnails/#example) |
 | [Product Photos](product-photos/) | Turn a single product photo into studio, on-model and detail images with Nano Banana 2.1. | [Clothing](product-photos/#cobalt-sundress) · [Home goods](product-photos/#ceramic-table-lamp) |
 | [Cut Silence](cut-silence/) | Tighten quiet pauses in Shorts and Reels while keeping speech and video in sync. | [Compare before and after](cut-silence/#example) |
 | [Animated Captions](animated-captions/) | Transcribe a video and add timed phrases, word highlights, or pop animations in a style you describe. | [Compare four styles](animated-captions/#examples) |
