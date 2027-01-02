@@ -26,8 +26,11 @@ Use fal by default for every shot. Use Kie or PoYo only when requested. If the s
 | PoYo | POYO_API_KEY | nano-banana-2.1 |
 
 ```sh
-python3 scripts/shoot.py /project/front.jpg /project/seam.jpg --product "Olive canvas tote with two handles" --provider fal --shot hero --shot detail --style "Soft left window light, warm stone and true olive canvas" --out /project/olive
-python3 scripts/shoot.py /project/invitation.png --artwork --product "5 by 7 inch portrait invitation" --provider fal --shot lifestyle --style "Italian summer dinner, striped linen, tomatoes along the edges" --out /project/invite
+python3 scripts/shoot.py /project/dress.jpg --provider fal \
+  --product "Cobalt blue cotton midi sundress with white ric rac at the neckline and hem" \
+  --shot on-model --shot hero --shot detail --ratio 4:5 --resolution 2K \
+  --style "Sunlit limestone courtyard for the full-length on-model shot, off-white studio for the dress alone, neckline trim for the close-up. Preserve the color, straps, gathers and trim placement." \
+  --out /project/dress-gallery
 ```
 
 Repeat `--shot` for distinct views. Use `hero` for the main listing, `flat-lay` for an overhead composition, `detail` for a visible feature, `lifestyle` for context, or `on-model` for wearable items. Translate the user's visual preferences into `--style`. Use `--ratio` (1:1, 4:5, 3:4, 2:3, 16:9) and `--resolution` (1K, 2K, 4K). Use separate runs for alternate treatments.

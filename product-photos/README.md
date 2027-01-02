@@ -1,16 +1,22 @@
 # Product Photos
 
-Give your agent a phone photo of your product or a flat design exported from Canva. It can use Nano Banana 2.1 to make a clean main image, a lifestyle photo, a close-up, a flat lay or an on-model shot. You get JPEGs to review before adding them to your store.
+Turn one product photo into a coordinated set of listing images with Nano Banana 2.1. Give your agent the reference, describe the look you want, and choose your shots.
 
 ## Example
 
-We started with one [printable dinner invitation](../examples/product-photos/invitation.png) and asked for three square photos with warm afternoon light. Select a photo to inspect the 2048 × 2048 result.
+### One dress, three listing photos
 
-| Original artwork | Main image |
+We used fal to turn a reference of a cobalt blue dress on a hanger into three 4:5 photos. The reference is AI-generated too. Select any image to see it at full size.
+
+| Original reference | On model |
 | --- | --- |
-| [<img src="../examples/product-photos/invitation.png" alt="Pasta Night invitation artwork" width="230">](../examples/product-photos/invitation.png) | [![Invitation on an off-white surface](../examples/product-photos/hero.jpg)](../examples/product-photos/hero.jpg) |
-| **Lifestyle** | **Flat lay** |
-| [![Invitation on striped linen beside fresh tomatoes and basil](../examples/product-photos/lifestyle.jpg)](../examples/product-photos/lifestyle.jpg) | [![Overhead view of the invitation on a linen table setting](../examples/product-photos/flat-lay.jpg)](../examples/product-photos/flat-lay.jpg) |
+| [![Cobalt sundress hanging on a wooden door](../examples/product-photos/dress.jpg)](../examples/product-photos/dress.jpg) | [![Model wearing the dress in a sunlit courtyard](../examples/product-photos/on-model.jpg)](../examples/product-photos/on-model.jpg) |
+| **Studio** | **Detail** |
+| [![Front view of the dress against an off-white background](../examples/product-photos/studio.jpg)](../examples/product-photos/studio.jpg) | [![Close-up of the white trim against cobalt fabric](../examples/product-photos/detail.jpg)](../examples/product-photos/detail.jpg) |
+
+### Try this prompt
+
+> Use Product Photos with fal on dress.jpg. Make three 4:5 images at 2K. Show an adult model wearing the dress in a sunny limestone courtyard, the dress alone on an off-white studio background, and a close-up of the white trim at the neckline. Keep the cobalt blue color, straps, gathers and trim placement consistent. Show me the plan and estimated cost first.
 
 ## Install
 
@@ -44,23 +50,11 @@ You only need one account. Set its key and name that provider in your prompt. Bo
 
 </details>
 
-## Try it
+## Use your own photos
 
-Save one to ten photos of the same item as JPG, PNG or WebP files, up to 10 MB each. Replace the filenames in these prompts.
+Save one to ten JPG, PNG or WebP photos of the same item in your project folder, up to 10 MB each. Put the clearest front view first. Include close-ups of details you need the model to preserve. Replace `dress.jpg` in the prompt with your filenames.
 
-**Printable invitation**
-
-> Use Product Photos with fal. Turn invitation.png into a 5 × 7 inch stationery mockup. Make a clean main image, a lifestyle scene and an overhead flat lay. Use striped linen, tomatoes and basil around the edges for the styled photos. Keep the printed text unchanged. Show me the plan and cost first.
-
-**Physical product**
-
-> Use fal to turn front.jpg and label.jpg into two square photos of my candle. Make one clean studio shot and one on a walnut bedside table in morning light. Keep the label legible and check the wording against the original.
-
-**Clothing**
-
-> Use fal to make a 4:5 on-model photo and a close-up of the embroidered pocket from jacket.png. Keep the fabric color and stitching consistent. Give me alt text for both.
-
-Check the results against your originals before publishing. AI can change small lettering and product details. For digital downloads, identify the photos as mockups so shoppers know what they receive.
+Check the results against the original before publishing. AI can change colors, fit and small details.
 
 [Browse all skills](../README.md)
 
