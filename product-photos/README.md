@@ -4,9 +4,13 @@ Turn one product photo into a coordinated set of listing images with Nano Banana
 
 ## Example
 
-### One dress, three listing photos
+### One dress, four listing photos
 
-We used fal to turn a reference of a cobalt blue dress on a hanger into three 4:5 photos. The reference is AI-generated too. Select any image to see it at full size.
+<p align="center">
+  <a href="../examples/product-photos/dress-flat-lay.jpg"><img src="../examples/product-photos/dress-flat-lay.jpg" width="520" alt="Cobalt blue sundress laid out on warm limestone in soft afternoon light"></a>
+</p>
+
+We started with one AI-generated reference of a dress on a hanger. For the lead photo, we asked fal to lay the dress on pale limestone, with soft shadows at the edges and no props. Select any image to see it at full size.
 
 | Original reference | On model |
 | --- | --- |
@@ -16,7 +20,7 @@ We used fal to turn a reference of a cobalt blue dress on a hanger into three 4:
 
 ### Try this prompt
 
-> Use Product Photos with fal on dress.jpg. Make three 4:5 images at 2K. Show an adult model wearing the dress in a sunny limestone courtyard, the dress alone on an off-white studio background, and a close-up of the white trim at the neckline. Keep the cobalt blue color, straps, gathers and trim placement consistent. Show me the plan and estimated cost first.
+> Use Product Photos with fal on dress.jpg. Make four 4:5 images at 2K. Start with an overhead shot of the dress alone on warm limestone. Fan out the skirt, keep the whole dress in frame and let soft leaf shadows fall across the corners. Add an on-model shot in a sunny courtyard, a clean studio shot on off-white and a close-up of the white trim at the neckline. Keep the cobalt blue color, straps, gathers and trim placement consistent. Show me the plan and estimated cost first.
 
 ## Install
 

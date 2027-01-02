@@ -28,8 +28,8 @@ Use fal by default for every shot. Use Kie or PoYo only when requested. If the s
 ```sh
 python3 scripts/shoot.py /project/dress.jpg --provider fal \
   --product "Cobalt blue cotton midi sundress with white ric rac at the neckline and hem" \
-  --shot on-model --shot hero --shot detail --ratio 4:5 --resolution 2K \
-  --style "Sunlit limestone courtyard for the full-length on-model shot, off-white studio for the dress alone, neckline trim for the close-up. Preserve the color, straps, gathers and trim placement." \
+  --shot flat-lay --shot on-model --shot hero --shot detail --ratio 4:5 --resolution 2K \
+  --style "Flat lay of the dress alone on pale limestone with soft leaf shadows at the edges and no props. Sunny courtyard for the on-model shot, off-white studio for the hero and neckline trim for the detail. Preserve the color, straps, gathers and trim placement." \
   --out /project/dress-gallery
 ```
 
