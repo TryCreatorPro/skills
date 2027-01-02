@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube Thumbnails"
+  short_description: "Make reaction thumbnails with Nano Banana 2.1"
+  default_prompt: "Use $youtube-thumbnails to make three punchy thumbnail options from my video with fal and short hooks."
