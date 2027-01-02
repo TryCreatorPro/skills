@@ -1,9 +1,9 @@
 ---
-name: shopify-product-photos
-description: Create Shopify listing photos from physical product references or mockups from printable artwork using Nano Banana 2.1 via fal, PoYo or Kie. Use for catalog hero shots, on-model apparel, styled flat lays, detail crops and lifestyle scenes.
+name: product-photos
+description: Create listing photos from physical product references or mockups from printable artwork using Nano Banana 2.1 via fal, PoYo or Kie. Use for catalog hero shots, on-model apparel, styled flat lays, detail crops and lifestyle scenes.
 ---
 
-# Shopify Product Photos
+# Product Photos
 
 Run from this skill directory with absolute paths. Use Python 3.10+ with `python -m pip install -r requirements.txt` in a virtual environment. This skill generates assets locally saved as JPEGs. It does not modify stores.
 

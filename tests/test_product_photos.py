@@ -9,7 +9,7 @@ from unittest.mock import patch
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "shopify-product-photos" / "scripts"))
+sys.path.insert(0, str(ROOT / "product-photos" / "scripts"))
 import shoot
 
 sys.path.pop(0)

@@ -1,16 +1,16 @@
-# Shopify Product Photos
+# Product Photos
 
-Give your agent a phone photo of your product or a flat design exported from Canva. It can use Nano Banana 2.1 to make a clean main image, a lifestyle photo, a close-up, a flat lay or an on-model shot. You get JPEGs to review before adding them to Shopify.
+Give your agent a phone photo of your product or a flat design exported from Canva. It can use Nano Banana 2.1 to make a clean main image, a lifestyle photo, a close-up, a flat lay or an on-model shot. You get JPEGs to review before adding them to your store.
 
 ## Example
 
-We started with one [printable dinner invitation](../examples/shopify-product-photos/invitation.png) and asked for three square photos with warm afternoon light. Select a photo to inspect the 2048 × 2048 result.
+We started with one [printable dinner invitation](../examples/product-photos/invitation.png) and asked for three square photos with warm afternoon light. Select a photo to inspect the 2048 × 2048 result.
 
 | Original artwork | Main image · fal |
 | --- | --- |
-| [<img src="../examples/shopify-product-photos/invitation.png" alt="Pasta Night invitation artwork" width="230">](../examples/shopify-product-photos/invitation.png) | [![Invitation on an off-white surface](../examples/shopify-product-photos/hero.jpg)](../examples/shopify-product-photos/hero.jpg) |
+| [<img src="../examples/product-photos/invitation.png" alt="Pasta Night invitation artwork" width="230">](../examples/product-photos/invitation.png) | [![Invitation on an off-white surface](../examples/product-photos/hero.jpg)](../examples/product-photos/hero.jpg) |
 | **Lifestyle · PoYo** | **Flat lay · Kie** |
-| [![Invitation on striped linen beside fresh tomatoes and basil](../examples/shopify-product-photos/lifestyle.jpg)](../examples/shopify-product-photos/lifestyle.jpg) | [![Overhead view of the invitation on a linen table setting](../examples/shopify-product-photos/flat-lay.jpg)](../examples/shopify-product-photos/flat-lay.jpg) |
+| [![Invitation on striped linen beside fresh tomatoes and basil](../examples/product-photos/lifestyle.jpg)](../examples/product-photos/lifestyle.jpg) | [![Overhead view of the invitation on a linen table setting](../examples/product-photos/flat-lay.jpg)](../examples/product-photos/flat-lay.jpg) |
 
 We used a different provider for each example to test all three. **You only need one account.** Every provider supports every shot style.
 
@@ -19,10 +19,10 @@ We used a different provider for each example to test all three. **You only need
 With Node.js 22.20 or newer, run this in your project folder and select your agent.
 
 ```sh
-npx skills add TryCreatorPro/skills --skill shopify-product-photos
+npx skills add TryCreatorPro/skills --skill product-photos
 ```
 
-Use Python 3.10 or newer. Ask your agent to install [Pillow and Requests](requirements.txt) in a virtual environment. No Shopify login is needed.
+Use Python 3.10 or newer. Ask your agent to install [Pillow and Requests](requirements.txt) in a virtual environment.
 
 ## Choose a provider
 
@@ -51,11 +51,11 @@ Save one to ten photos of the same item as JPG, PNG or WebP files, up to 10 MB e
 
 **Printable invitation**
 
-> Use Shopify Product Photos with PoYo. Turn invitation.png into a 5 × 7 inch stationery mockup. Make a clean main image, a lifestyle scene and an overhead flat lay. Use striped linen, tomatoes and basil around the edges for the styled photos. Keep the printed text unchanged. Show me the plan and cost first.
+> Use Product Photos with PoYo. Turn invitation.png into a 5 × 7 inch stationery mockup. Make a clean main image, a lifestyle scene and an overhead flat lay. Use striped linen, tomatoes and basil around the edges for the styled photos. Keep the printed text unchanged. Show me the plan and cost first.
 
 **Physical product**
 
-> Use fal to turn front.jpg and label.jpg into two square Shopify photos of my candle. Make one clean studio shot and one on a walnut bedside table in morning light. Keep the label legible and check the wording against the original.
+> Use fal to turn front.jpg and label.jpg into two square photos of my candle. Make one clean studio shot and one on a walnut bedside table in morning light. Keep the label legible and check the wording against the original.
 
 **Clothing**
 

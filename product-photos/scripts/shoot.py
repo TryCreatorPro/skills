@@ -1,4 +1,4 @@
-"""Plan or execute one Shopify product shoot using Nano Banana 2.1."""
+"""Plan or execute one product shoot using Nano Banana 2.1."""
 
 import argparse
 import base64

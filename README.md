@@ -6,7 +6,7 @@ Open-source skills for Claude Code, Codex, and other AI agents. Each skill solve
 
 | Skill | What it does | Example |
 | --- | --- | --- |
-| [Shopify Product Photos](shopify-product-photos/) | Turn a product photo or printable design into a listing gallery with Nano Banana 2.1. | [See the photos](shopify-product-photos/#example) |
+| [Product Photos](product-photos/) | Turn a product photo or printable design into a listing gallery with Nano Banana 2.1. | [See the photos](product-photos/#example) |
 | [Cut Silence](cut-silence/) | Tighten quiet pauses in Shorts and Reels while keeping speech and video in sync. | [Compare before and after](cut-silence/#example) |
 | [Animated Captions](animated-captions/) | Transcribe a video and add timed phrases, word highlights, or pop animations in a style you describe. | [Compare four styles](animated-captions/#examples) |
 | [Realistic B-roll](realistic-b-roll/) | Make a cutaway with Nano Banana Pro and Gemini Omni 1.2, then match the video color to its first frame. | [Watch the demo](realistic-b-roll/#example) |
