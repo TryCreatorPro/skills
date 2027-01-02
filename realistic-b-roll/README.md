@@ -8,7 +8,7 @@ Make a short cutaway for a video you're editing. Describe a shot or let your age
 
 [Watch the four-second video with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/realistic-b-roll/demo.mp4) · [See the starting still](../examples/realistic-b-roll/frame.jpg)
 
-This AI-generated example uses Nano Banana Pro and Gemini Omni 1.2 Flash on PoYo. The skill keeps generated audio by default. For a silent clip, ask your agent to mute it or use `--mute`.
+This AI-generated example uses Nano Banana Pro and Gemini Omni 1.2 Flash. The skill keeps generated audio by default. For a silent clip, ask your agent to mute it or use `--mute`.
 
 ## Install
 
@@ -20,19 +20,29 @@ npx skills add TryCreatorPro/skills --skill realistic-b-roll
 
 You'll need Python 3.10 or newer, FFmpeg with libx264, and ffprobe. There are no Python packages to install.
 
-Set one API key in your agent's environment. Keep keys out of chat and version control.
+If you already have a clip and its starting still, ask your agent to match the colors locally for free. No API key is needed for that step.
 
-| Provider | Environment variable |
-| --- | --- |
-| [fal](https://fal.ai/dashboard/keys) | `FAL_KEY` |
-| [Kie](https://kie.ai/api-key) | `KIE_API_KEY` |
-| [PoYo](https://poyo.ai/dashboard/api-key) | `POYO_API_KEY` |
+### Generate a new cutaway with fal
 
-The provider bills for a 2K still and a video. You can choose a different provider for each stage. They'll receive the respective prompts and image inputs. Your original footage stays local. If you explicitly supply an HTTPS reference image, the image provider will fetch it. No Creator Pro account is required.
+Create a key in the [fal dashboard](https://fal.ai/dashboard/keys) and set `FAL_KEY` in your agent's environment. Keep keys out of chat and version control.
+
+By default, fal generates both the 2K still and the video. Both steps are paid. fal receives your prompts, any reference image you explicitly supply via HTTPS, and the generated first frame. Your original footage stays local.
+
+<details>
+<summary>Already using Kie or PoYo?</summary>
+
+You can use either provider for both steps. Name it in your prompt and set its key. The selected provider receives the generation inputs and bills your account.
+
+| Provider | Environment variable | CLI option |
+| --- | --- | --- |
+| [Kie](https://kie.ai/api-key) | `KIE_API_KEY` | `--provider kie` |
+| [PoYo](https://poyo.ai/dashboard/api-key) | `POYO_API_KEY` | `--provider poyo` |
+
+</details>
 
 ## Try it
 
-> Use realistic-b-roll with PoYo. I need a four-second 720p landscape cutaway of golden broth in a worn stainless steel saucepan. Soft window light from the left, dark blue tile behind it. Keep the camera locked. Tiny bubbles break the surface and thin wisps of steam disperse. Show me the still before you animate it.
+> Use realistic-b-roll with fal. I need a four-second 720p landscape cutaway of golden broth in a worn stainless steel saucepan. Soft window light from the left, dark blue tile behind it. Keep the camera locked. Tiny bubbles break the surface and thin wisps of steam disperse. Show me the still before you animate it.
 
 ## How it works
 

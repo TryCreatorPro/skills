@@ -10,7 +10,7 @@
 
 ## Install
 
-{{List prerequisites, where files are processed, and any usage costs.}}
+{{Explain local setup first when available. Otherwise lead with fal. Include prerequisites, uploads and costs. Put other supported providers in a separate optional section.}}
 
 ```sh
 npx skills add TryCreatorPro/skills --skill {{slug}}
@@ -18,7 +18,7 @@ npx skills add TryCreatorPro/skills --skill {{slug}}
 
 ## Try it
 
-> {{Give a prompt someone can use to reproduce the example.}}
+> {{Give a local example when possible. Otherwise use fal consistently throughout the prompt.}}
 
 {{Describe the expected output and one useful adjustment.}}
 

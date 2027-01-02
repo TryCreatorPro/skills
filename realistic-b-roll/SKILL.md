@@ -1,6 +1,6 @@
 ---
 name: realistic-b-roll
-description: Create short realistic AI video cutaways that blend with live footage using Nano Banana Pro, Gemini Omni 1.2 Flash, and local color matching. Use for cooking inserts, atmospheric shots, or other B-roll via fal, Kie, or PoYo. Also supports grading an existing generated clip to its starting still offline.
+description: Create short realistic AI video cutaways that blend with live footage using Nano Banana Pro, Gemini Omni 1.2 Flash, and local color matching. Use for cooking inserts, atmospheric shots, or other B-roll via fal by default. Also supports grading an existing generated clip to its starting still offline.
 ---
 
 # Realistic B-roll
@@ -16,10 +16,10 @@ Make a single continuous cutaway per output folder. Resolve scripts relative to 
 
 ## Generate
 
-Choose the requested provider, or use the only configured provider. If multiple keys are present and no preference is clear, ask. Use environment variables FAL_KEY, KIE_API_KEY or POYO_API_KEY. Never put keys in prompts, commands or files. Do not print environment values.
+Default to fal (FAL_KEY) for both generation steps. Use Kie (KIE_API_KEY) or PoYo (POYO_API_KEY) only on request. Keep both steps on the same provider unless the user explicitly requests a split. If a key is missing, explain how to set it. Never put keys in prompts, commands or files. Do not print environment values.
 
 ```sh
-python3 scripts/broll.py --provider poyo --out shots/broth \
+python3 scripts/broll.py --provider fal --out shots/broth \
   --scene "Close three-quarter shot of a worn steel saucepan of golden broth, parsley, one wisp of steam, soft side light from a kitchen window, dark tile background, documentary detail." \
   --motion "Locked camera. Tiny bubbles break the surface. Thin threads of steam curl upward and disperse. Keep framing, pan, focus and light fixed. Soft bubbling and quiet room tone. No cuts, music or speech." \
   --aspect 16:9 --seconds 4 --resolution 720p

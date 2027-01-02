@@ -2,7 +2,7 @@
 
 Turn speech into timed captions and export a video with captions plus an editable SRT subtitle file. **Start with Whisper.** It's free, runs on your computer, and needs no account or API key.
 
-[See all four styles](#examples) · [Set up fal or PoYo](#optional-cloud-setup)
+[See all four styles](#examples) · [Optional cloud setup](#optional-cloud-setup)
 
 ## Make your first video with Whisper
 
@@ -21,16 +21,7 @@ Whisper downloads its speech model on the first run. Your recording stays on you
 
 ## Which option should I use?
 
-Choose **one** way to get the words and their timing. The skill draws the captions on your computer, so every option works with every style below.
-
-| If you want to… | Choose | What leaves your computer |
-| --- | --- | --- |
-| Start for free or keep audio private | **Whisper** (default) | No recording or script |
-| Use an existing fal account | **fal** · paid | Extracted audio |
-| Use an existing PoYo account | **PoYo** · paid | Extracted audio |
-| Match an exact written script to the recording | **fal** · paid script alignment | Extracted audio and script |
-
-fal and PoYo both offer the same speech recognition model, ElevenLabs Scribe v2. You only need a key for the service you choose. If you're using Whisper, skip cloud setup.
+Stay with local Whisper for all four styles. If you prefer cloud transcription, use fal with ElevenLabs Scribe v2. If you have an exact script, fal can also match each word to the audio. Caption styling always runs locally.
 
 ## Examples
 
@@ -72,11 +63,9 @@ You can also describe your own look, share a reference screenshot, or supply a f
 
 ## Optional cloud setup
 
-1. Create a key in the [fal dashboard](https://fal.ai/dashboard/keys) or the [PoYo dashboard](https://poyo.ai/dashboard/api-key). Check your balance and rates before submitting audio.
-2. Give your agent access to the key through its environment. Use `FAL_KEY` for fal or `POYO_API_KEY` for PoYo. Keep the key out of chat and project files.
-3. If you launch your agent from a Mac or Linux terminal, run **one** of the following in Bash or Zsh. Paste the key when prompted and press Enter. The input stays hidden. Launch your agent from that same terminal so it inherits the key for this session.
-
-### fal
+1. Create a key in the [fal dashboard](https://fal.ai/dashboard/keys). Cloud transcription is paid and sends your audio to fal. Script alignment also sends the script.
+2. Give your agent access to the key through its environment. Use `FAL_KEY`. Keep the key out of chat and project files.
+3. If you launch your agent from a Mac or Linux terminal, run the following command in Bash or Zsh. Paste the key when prompted and press Enter. The input stays hidden. Launch your agent from that same terminal so it inherits the key for this session.
 
 ```sh
 printf 'Paste your fal key and press Enter: ' && read -rs FAL_KEY && export FAL_KEY && printf '\n'
@@ -88,13 +77,16 @@ If you have a word-for-word script, save it as plain text beside the video. The 
 
 > Use fal to align script.txt to the speech in tumbler.mp4. Keep my script's wording and add the default captions. Show me the estimated cost before sending the audio and script.
 
-### PoYo
+<details>
+<summary>Already using PoYo?</summary>
+
+[PoYo](https://poyo.ai/dashboard/api-key) also offers paid Scribe v2 transcription. Set `POYO_API_KEY` and request PoYo or pass `--provider poyo`. This uploads the extracted audio to PoYo. Script alignment requires fal.
 
 ```sh
-printf 'Paste your PoYo key and press Enter: ' && read -rs POYO_API_KEY && export POYO_API_KEY && printf '\n'
+printf 'PoYo key: ' && read -rs POYO_API_KEY && export POYO_API_KEY && printf '\n'
 ```
 
-> Use Animated Captions on tumbler.mp4 with PoYo Scribe v2. Show one word at a time. Show me the estimated cost before uploading audio.
+</details>
 
 ## Change the style for free
 
@@ -121,7 +113,7 @@ To check the plan, replace the paths below with your own. Add `--execute` to act
 python scripts/captions.py /project/tumbler.mp4 --out /project/captions
 ```
 
-- For cloud transcription, append `--provider fal` or `--provider poyo`. For an exact script, append `--provider fal --script /project/script.txt`.
+- For cloud transcription, append `--provider fal`. For an exact script, append `--provider fal --script /project/script.txt`.
 - If a key is missing, check that you launched your agent from the terminal where you set the key. A desktop app opened separately may have a different environment.
 - Use a new output folder when changing recordings or transcription providers. For another style on the same recording, append `--words /project/captions/words.json --name editorial --mode pop --font dm-serif`.
 

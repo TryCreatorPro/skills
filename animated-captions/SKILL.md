@@ -21,7 +21,7 @@ python scripts/captions.py /project/talk.mp4 --out /project/talk-captions
 
 - Default to free local Whisper. Use optional `--language en` for a known language or let the model detect it.
 - For existing word times use `--words /project/words.json`. Supply a JSON array like `[{"text":"Hello!","start":0.2,"end":0.8}]` in seconds. Works with silent footage.
-- For paid Scribe v2 use `--provider fal` with FAL_KEY or `--provider poyo` with POYO_API_KEY. Optional language codes use the provider format, e.g. `eng`.
+- When cloud transcription is requested, default to Scribe v2 with `--provider fal` and FAL_KEY. Use `--provider poyo` with POYO_API_KEY only on request. Optional language codes use the provider format, e.g. `eng`.
 - With a verbatim script use `--provider fal --script /project/script.txt` for forced alignment. Omit language. If wording differs, transcribe instead.
 - Before cloud use, confirm authorization for charges and uploading extracted audio, plus script text for alignment. Check current pricing for the duration. PoYo stages the audio via its file upload service. Keep credentials in environment variables. Never silently switch providers.
 

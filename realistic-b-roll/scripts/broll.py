@@ -54,7 +54,7 @@ def checkpoint(path, data):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--provider", choices=CLIENTS, required=True)
+    p.add_argument("--provider", choices=CLIENTS, default="fal", help="Generation provider (default: fal)")
     p.add_argument("--video-provider", choices=CLIENTS, help="Override only the animation provider")
     p.add_argument("--scene", required=True)
     p.add_argument("--motion", required=True)

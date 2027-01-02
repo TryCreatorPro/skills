@@ -1,4 +1,4 @@
 interface:
   display_name: "Product Photos"
   short_description: "Create listing photos and digital product mockups"
-  default_prompt: "Use $product-photos to create a consistent gallery for my product from the attached references."
+  default_prompt: "Use $product-photos with fal to create a consistent gallery for my product from the attached references."

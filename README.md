@@ -2,6 +2,8 @@
 
 Open-source skills for Claude Code, Codex, and other AI agents. Each skill solves a specific problem and includes a working example you can try.
 
+Cut Silence and Animated Captions run locally by default. Product Photos and Realistic B-roll use fal for generation. Each skill lists its optional providers.
+
 ## Skills
 
 | Skill | What it does | Example |

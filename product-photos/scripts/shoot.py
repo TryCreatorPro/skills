@@ -203,7 +203,7 @@ def main():
         "--style",
         default="Soft directional daylight, neutral palette and subtle texture.",
     )
-    p.add_argument("--provider", choices=MODELS, required=True)
+    p.add_argument("--provider", choices=MODELS, default="fal", help="Generation provider (default: fal)")
     p.add_argument("--shot", choices=SHOTS, action="append")
     p.add_argument(
         "--artwork",
