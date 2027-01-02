@@ -31,6 +31,12 @@ python3 scripts/shoot.py /project/dress.jpg --provider fal \
   --gallery apparel --resolution 2K \
   --style "Warm afternoon light. Hero hanging against terracotta plaster, lifestyle on rumpled linen, on-model in a courtyard, flat lay on limestone, detail of the neckline trim, texture of the gathered waist. Only the on-model view has a person." \
   --out /project/dress-gallery
+
+python3 scripts/shoot.py /project/lamp.jpg --provider fal \
+  --product "Green fluted ceramic table lamp with a brass neck and pleated ivory shade" \
+  --gallery product --resolution 1K \
+  --style "Unlit on walnut in afternoon light for the hero, glowing bedside at dusk for lifestyle, arranged on linen for the flat lay. Focus on the brass neck for detail and the glaze for texture." \
+  --out /project/lamp-gallery
 ```
 
 For a full apparel gallery, use `--gallery apparel` (six photos, 4:5). Present hero, lifestyle, on-model, flat lay, detail and texture in that order. Use `--gallery product` for a standard five-photo set without the model (1:1). Describe the setting or feature for each shot so each one answers a different shopper question. Override the ratio to match the store. Only include a reverse view if the user supplies a back reference.
