@@ -24,7 +24,7 @@ You need Python 3.10+ and FFmpeg with ffprobe. Your agent can check those for yo
 
 Put your video in the project folder and give Codex or Claude Code this prompt. Replace the filename with yours.
 
-> Use Cut Silence on tumbler.mp4 with the snappy preset. Show me where you'd cut and how much time I'd save. Then export a new copy.
+> Use the Cut Silence skill on tumbler.mp4 with the snappy preset. Show me where you'd cut and how much time I'd save. Then export a new copy.
 
 | Pace | Shortens pauses of at least | Leaves around each internal cut |
 | --- | --- | --- |
@@ -32,13 +32,13 @@ Put your video in the project folder and give Codex or Claude Code this prompt. 
 | Natural (default) | 0.40 seconds | 0.12 seconds on each side |
 | Snappy | 0.28 seconds | 0.08 seconds on each side |
 
-> Keep the pause before the punchline and leave the ending alone. Tighten the other gaps longer than half a second.
+> Use the Cut Silence skill on tumbler.mp4. Keep the pause before the punchline and leave the ending alone. Tighten the other gaps longer than half a second.
 
 The skill saves `trimmed.mp4` and a list of edits in `cuts.json`. It detects quiet audio, so use a version without background music and check any silent product demonstrations before cutting.
 
 ## Add captions
 
-> Cut the silence in take.mp4 first, then use Animated Captions to highlight each spoken word in amber.
+> Use the Cut Silence skill on take.mp4 first, then use the Animated Captions skill to highlight each spoken word in amber.
 
 Install [Animated Captions](../animated-captions/) for that second step. Already transcribed the original? Give Cut Silence the matching `words.json` so it can protect those words and update their timestamps for the shorter video.
 

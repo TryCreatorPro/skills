@@ -42,7 +42,7 @@ You can use either provider for both steps. Name it in your prompt and set its k
 
 ## Try it
 
-> Use realistic-b-roll with fal. I need a four-second 720p landscape cutaway of golden broth in a worn stainless steel saucepan. Soft window light from the left, dark blue tile behind it. Keep the camera locked. Tiny bubbles break the surface and thin wisps of steam disperse. Show me the still before you animate it.
+> Use the Realistic B-roll skill with fal. I need a four-second 720p landscape cutaway of golden broth in a worn stainless steel saucepan. Soft window light from the left, dark blue tile behind it. Keep the camera locked. Tiny bubbles break the surface and thin wisps of steam disperse. Show me the still before you animate it.
 
 ## How it works
 

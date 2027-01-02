@@ -22,7 +22,7 @@ We used one [reference photo](../examples/product-photos/dress.jpg) for all six 
 
 **Try this prompt**
 
-> Use Product Photos with fal to make a full apparel gallery from dress.jpg. Use 4:5 framing at 2K and soft Mediterranean afternoon light throughout. Start with the dress hanging on a terracotta wall, then show it on a linen bed. Keep both shots product-only. Show the fit on an adult model in a courtyard and the full silhouette laid flat on limestone. Finish with close-ups of the white neckline trim and the gathered waist. Keep the cobalt color and trim placement consistent. Show me the plan and cost first.
+> Use the Product Photos skill with fal to make a full apparel gallery from dress.jpg. Use 4:5 framing at 2K and soft Mediterranean afternoon light throughout. Start with the dress hanging on a terracotta wall, then show it on a linen bed. Keep both shots product-only. Show the fit on an adult model in a courtyard and the full silhouette laid flat on limestone. Finish with close-ups of the white neckline trim and the gathered waist. Keep the cobalt color and trim placement consistent. Show me the plan and cost first.
 
 ### Ceramic table lamp
 
@@ -42,7 +42,7 @@ We used one [reference photo](../examples/product-photos/lamp/lamp.jpg) for all 
 
 **Try this prompt**
 
-> Use Product Photos with fal to create a five-photo product gallery from lamp.jpg. Make square images at 1K. Show the lamp unlit on a walnut console against warm plaster, then switched on beside a bed at dusk. Lay it on linen for an overhead view. Finish with a close-up of the brass neck and another of the green ceramic glaze. Keep the fluted base, shade proportions and ivory pleats consistent. Show me the plan and cost first.
+> Use the Product Photos skill with fal to create a five-photo product gallery from lamp.jpg. Make square images at 1K. Show the lamp unlit on a walnut console against warm plaster, then switched on beside a bed at dusk. Lay it on linen for an overhead view. Finish with a close-up of the brass neck and another of the green ceramic glaze. Keep the fluted base, shade proportions and ivory pleats consistent. Show me the plan and cost first.
 
 ## Install
 

@@ -15,7 +15,7 @@ Turn speech into timed captions and export a video with captions plus an editabl
 
 3. Open the project in Codex or Claude Code. Restart your agent if the skill doesn't appear. Paste this prompt and replace the filename with yours.
 
-   > Use Animated Captions on tumbler.mp4. Set up the required packages and run Whisper locally. Use short white phrases with a black outline. Save the captioned video and subtitles in a new folder and keep my original video unchanged.
+   > Use the Animated Captions skill on tumbler.mp4. Set up the required packages and run Whisper locally. Use short white phrases with a black outline. Save the captioned video and subtitles in a new folder and keep my original video unchanged.
 
 Whisper downloads its speech model on the first run. Your recording stays on your computer. Look for `captioned.mp4` to watch the result, `captioned.srt` for subtitle text and timing, and `words.json` to reuse the word timings.
 
@@ -31,7 +31,7 @@ Same recording, four caption styles. The previews zoom in on the captions. Selec
 
 [![Short white phrases in TikTok Sans with a black outline](../examples/animated-captions/preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/demo.mp4)
 
-> Caption tumbler.mp4 in the default Creator Pro style. Keep each phrase on one line in white TikTok Sans with a black outline.
+> Use the Animated Captions skill to caption tumbler.mp4 in the default Creator Pro style. Keep each phrase on one line in white TikTok Sans with a black outline.
 
 [Watch with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/demo.mp4)
 
@@ -39,7 +39,7 @@ Same recording, four caption styles. The previews zoom in on the captions. Selec
 
 [![Bold uppercase Anton captions with the current word highlighted in amber](../examples/animated-captions/sports-preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/sports.mp4)
 
-> Caption tumbler.mp4 in bold, all-caps Anton. Keep the phrase in place and turn each word amber as I say it. Leave the other words white.
+> Use the Animated Captions skill to caption tumbler.mp4 in bold, all-caps Anton. Keep the phrase in place and turn each word amber as I say it. Leave the other words white.
 
 [Watch with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/sports.mp4)
 
@@ -47,7 +47,7 @@ Same recording, four caption styles. The previews zoom in on the captions. Selec
 
 [![Dark serif phrases popping into view on a rounded light background](../examples/animated-captions/editorial-preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/editorial.mp4)
 
-> Give tumbler.mp4 an editorial look. Use dark navy DM Serif Display on a rounded off-white background with no text outline. Have each phrase pop into place.
+> Use the Animated Captions skill to give tumbler.mp4 an editorial look. Use dark navy DM Serif Display on a rounded off-white background with no text outline. Have each phrase pop into place.
 
 [Watch with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/editorial.mp4)
 
@@ -55,7 +55,7 @@ Same recording, four caption styles. The previews zoom in on the captions. Selec
 
 [![Large Oswald captions appearing one word at a time](../examples/animated-captions/word-preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/word.mp4)
 
-> Caption tumbler.mp4 one word at a time. Use large white Oswald at weight 650 with a black outline. Keep each word centered as I speak.
+> Use the Animated Captions skill to caption tumbler.mp4 one word at a time. Use large white Oswald at weight 650 with a black outline. Keep each word centered as I speak.
 
 [Watch with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/word.mp4)
 
@@ -71,11 +71,11 @@ You can also describe your own look, share a reference screenshot, or supply a f
 printf 'Paste your fal key and press Enter: ' && read -rs FAL_KEY && export FAL_KEY && printf '\n'
 ```
 
-> Use Animated Captions on tumbler.mp4 with fal Scribe v2. Highlight the word I'm saying in amber. Show me the estimated cost before uploading audio.
+> Use the Animated Captions skill on tumbler.mp4 with fal Scribe v2. Highlight the word I'm saying in amber. Show me the estimated cost before uploading audio.
 
 If you have a word-for-word script, save it as plain text beside the video. The skill can ask fal to find when each word was spoken. If you improvised, use the transcription prompt above.
 
-> Use fal to align script.txt to the speech in tumbler.mp4. Keep my script's wording and add the default captions. Show me the estimated cost before sending the audio and script.
+> Use the Animated Captions skill with fal to align script.txt to the speech in tumbler.mp4. Keep my script's wording and add the default captions. Show me the estimated cost before sending the audio and script.
 
 <details>
 <summary>Already using PoYo?</summary>
@@ -92,7 +92,7 @@ printf 'PoYo key: ' && read -rs POYO_API_KEY && export POYO_API_KEY && printf '\
 
 Keep the original video and the saved `words.json`. You can fix spelling in that file and try another look without uploading audio or paying for transcription again.
 
-> Reuse words.json from the last run with the original tumbler.mp4. Give it the editorial pop style and save it as editorial.mp4. Keep the first version.
+> Use the Animated Captions skill on the original tumbler.mp4 with words.json from the last run. Apply the editorial pop style and save it as editorial.mp4. Keep the first version.
 
 <details>
 <summary>Manual setup and troubleshooting</summary>

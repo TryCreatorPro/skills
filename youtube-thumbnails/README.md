@@ -42,11 +42,11 @@ Ask your agent to install the [Python dependencies](requirements.txt) in a Pytho
 
 ## Try it
 
-> Make a very clickbaity thumbnail from my video with fal. Find the moment that makes someone want to click. Show me three visual ideas and the cost, then use the strongest one. Center me looking into the camera. Try three overlay treatments with a short hook, a callout or an arrow pointing at the reveal.
+> Use the YouTube Thumbnails skill with fal to make a very clickbaity thumbnail from my video. Find the moment that makes someone want to click. Show me three visual ideas and the cost, then use the strongest one. Center me looking into the camera. Try three overlay treatments with a short hook, a callout or an arrow pointing at the reveal.
 
 To try the example, save the [soup image](../examples/realistic-b-roll/frame.jpg) as soup.jpg.
 
-> Use soup.jpg with fal for a fictional one-pot cooking challenge where $3 feeds four. Center a delighted fictional adult cook looking into the lens, with the bowl on the left and the pot on the right. Try three versions using short bottom captions, prices and curved arrows. Make the last one just the two price tags with arrows.
+> Use the YouTube Thumbnails skill with fal and soup.jpg for a fictional one-pot cooking challenge where $3 feeds four. Center a delighted fictional adult cook looking into the lens, with the bowl on the left and the pot on the right. Try three versions using short bottom captions, prices and curved arrows. Make the last one just the two price tags with arrows.
 
 ## Cost and privacy
 

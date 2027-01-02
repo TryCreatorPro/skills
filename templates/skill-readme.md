@@ -18,7 +18,7 @@ npx skills add TryCreatorPro/skills --skill {{slug}}
 
 ## Try it
 
-> {{Give a local example when possible. Otherwise use fal consistently throughout the prompt.}}
+> Use the {{Title}} skill {{describe a concrete task using a local example when possible. Otherwise use fal consistently throughout the prompt.}}
 
 {{Describe the expected output and one useful adjustment.}}
 
