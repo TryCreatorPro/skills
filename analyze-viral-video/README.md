@@ -4,9 +4,9 @@ Give your agent a Reel, TikTok or Short. Get a timestamped critique, a scorecard
 
 ## Example
 
-[![Preview of a creator holding an iced coffee tumbler](../examples/animated-captions/preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/demo.mp4)
+[![Preview of a creator holding an iced coffee tumbler](../examples/analyze-viral-video/preview.gif)](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/demo.mp4)
 
-[Watch the 13-second example with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/demo.mp4)
+[Watch the full 720p video with sound](https://raw.githubusercontent.com/TryCreatorPro/skills/main/examples/animated-captions/demo.mp4)
 
 ### Feedback on this cut
 
