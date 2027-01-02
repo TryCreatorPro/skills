@@ -2,12 +2,14 @@
 
 Open-source skills for Claude Code, Codex, and other AI agents. Each skill solves a specific problem and includes a working example you can try.
 
-Cut Silence and Animated Captions run locally by default. YouTube Thumbnails, Product Photos and Realistic B-roll use fal for generation. Each skill lists its optional providers.
+Analyze Viral Video, Cut Silence and Animated Captions run locally by default. Slideshow uses your photos locally or generates new ones with fal. YouTube Thumbnails, Product Photos and Realistic B-roll use fal for generation. Each skill lists its optional providers.
 
 ## Skills
 
 | Skill | What it does | Example |
 | --- | --- | --- |
+| [Slideshow](slideshow/) | Turn a topic or your photos into an Instagram carousel or TikTok slideshow. | [Three five-slide examples](slideshow/#examples) |
+| [Analyze Viral Video](analyze-viral-video/) | Review the hook, middle and payoff of a short clip and get timestamped edits. | [Watch the clip and read the feedback](analyze-viral-video/#example) |
 | [YouTube Thumbnails](youtube-thumbnails/) | Turn a video or screenshot into a reaction thumbnail with Nano Banana 2.1 and editable text, tags and arrows. | [See four creators](youtube-thumbnails/#example) |
 | [Product Photos](product-photos/) | Turn a single product photo into studio, on-model and detail images with Nano Banana 2.1. | [Clothing](product-photos/#cobalt-sundress) · [Home goods](product-photos/#ceramic-table-lamp) |
 | [Cut Silence](cut-silence/) | Tighten quiet pauses in Shorts and Reels while keeping speech and video in sync. | [Compare before and after](cut-silence/#example) |

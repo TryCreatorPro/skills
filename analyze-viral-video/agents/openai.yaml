@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analyze Viral Video"
+  short_description: "Review the hook, pacing and payoff of short videos"
+  default_prompt: "Use $analyze-viral-video to critique my short video and show me the highest-impact edits with timestamps."
