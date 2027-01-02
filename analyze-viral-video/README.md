@@ -1,6 +1,6 @@
 # Analyze Viral Video
 
-Give your agent a Reel, TikTok or Short. Get a timestamped critique, a scorecard and a specific edit to try. The script extracts evidence locally. Your agent interprets it and assigns the ratings.
+Find the moment someone might stop scrolling, the reason they keep watching and the part they might send to a friend. Give your agent a TikTok, Reel or Short, from a silent comedy sketch to a gaming highlight, tutorial or personal story. It reviews the actual clip and suggests edits with timestamps.
 
 ## Example
 
@@ -10,25 +10,27 @@ Give your agent a Reel, TikTok or Short. Get a timestamped critique, a scorecard
 
 ### Feedback on this cut
 
-**Keep the opening joke. Show the mouse moving.** The line about iced coffee needing its own desk gives the cup a personality. The viewer spends the rest of the clip looking at the cup in someone's hands. The selling point is the space it leaves on a desk.
+**The funniest part is over by 2.5 seconds.** “My iced coffee shouldn't need its own desk” sounds like something you'd text a coworker. I’d keep that line and give the coffee a job by the end.
 
-| Dimension | Rating | Evidence |
+| Dimension | Rating | What stood out |
 | --- | --- | --- |
-| Hook | 4/5 | 0–3s · The cup is visible immediately. The first line gives desk workers a familiar problem. On mute, the joke takes until about 1.75s to land. |
-| Middle | 2/5 | 3–7.4s · The creator introduces the 30-ounce capacity, then the narrow base. At 6.5s the hand and caption compete with the taper we're meant to notice. |
-| Payoff | 2/5 | 7.4–13s · We hear how the cup fits beside a laptop. The final shot still shows the creator holding it. |
-| Clarity | 4/5 | 0.5–12.5s · The short white phrases read well against the cardigan. Move the line about the base away from the cup. |
-| Share or save | 2/5 | 10–13s · A friend with a tiny desk might relate. A visual clearance test would give them a concrete reason to send it. |
+| Hook | 4/5 | 0–2.5s · The raised eyebrows sell the exaggeration. Even on mute, you get the joke when “need its own desk” appears around 1.75s. |
+| Middle | 2/5 | 3–8s · The joke gives way to an explanation. Her reaction at 5.5s is the one moment I’d pull forward. It looks like she’s about to admit something ridiculous. |
+| Payoff | 2/5 | 8–13s · The last line explains how much room she has to move her mouse. I was still waiting to find out what else the coffee was going to demand. |
+| Clarity | 4/5 | 0.5–12.5s · The short captions are easy to follow. The longest line at 10s stretches almost the full width of the frame. |
+| Share or save | 2/5 | 1.75–2.5s · The opening is worth sending to the coworker who walks in with a huge coffee every morning. The last ten seconds don’t give us another laugh to share. |
 
-**Editorial score: 56/100.** Based on sampled frames and a local transcript. No viewer analytics were supplied. The middle is a place to test, not a measured drop in retention.
+**Editorial score: 56/100.** This is a reading of the sampled frames and captions. Without audience data, I can’t tell where people actually swiped away.
 
 ### The edit I'd try
 
-1. **0–3s** · Keep the line “My iced coffee shouldn't need its own desk.” Test a new overhead shot of the mouse bumping into a wide cup against the current opening.
-2. **3–7.4s** · Punch in on the narrow base when the creator says “narrower.” Move that caption above the rim. This can use the existing footage.
-3. **7.4s to the end** · Film the tumbler beside a laptop. Show one uninterrupted mouse sweep past the base and cut on the completed movement. This needs a new shot.
+1. **0–2.5s** · Keep the opening intact, including the smile after “desk.”
+2. **3–8s** · Cut straight to the squint at 5.5s. Freeze that reaction for a beat and cover the existing caption with a calendar notification reading “Meeting request from Iced Coffee.”
+3. **8–13s** · Jump to the smile around 11s. Reveal the meeting title on the notification, “Your annual performance review.” Cut back to the opening as soon as the viewer can read it.
 
-For a second hook, try “Can I actually use my mouse with this here?” over the desk shot. For the first test, keep the original audio, length and everything after 3s identical. Compare the share of viewers still watching at 3s across comparable audiences. Test the ending separately with completion rate.
+Use the original audio through the first joke, then mute the explanation. Both reactions are already in the footage. For a second opening, try “My coffee thinks it works here.” Both versions set up the same calendar invite.
+
+**First test:** Make two versions of the shorter cut with different opening lines. Keep the timing, reaction and ending identical. Compare the percentage still watching at three seconds with similar audiences. Test the punchline separately by comparing shares per 1,000 views.
 
 ## Install
 
@@ -42,7 +44,9 @@ Use Python 3.10+, FFmpeg and ffprobe. Ask your agent to install [the dependencie
 
 ## Try it
 
-> Use the Analyze Viral Video skill on reel.mp4. My audience is people working at small desks. Review the hook, middle and payoff. Score each part, show me the timestamps and tell me what to change first. Give me one edit I can make without reshooting.
+> Use the Analyze Viral Video skill on reel.mp4. What would a first-time viewer understand in the first two seconds? Show me where the story loses momentum, whether the ending pays off and what someone might share. Give me one edit I can make without reshooting.
+
+> Use the Analyze Viral Video skill to compare breakout.mp4 and recent.mp4. Both are silent animated Shorts. Where does each joke become clear to someone who has never seen the characters? Give me one change to test.
 
 [Browse all skills](../README.md)
 
